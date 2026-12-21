@@ -1,0 +1,4 @@
+# 서버(Linux)에서 도는 파일은 Windows 에서도 LF 로 둔다(CRLF 가 섞이면 bash 가 깨진다).
+*.sh text eol=lf
+deploy/Caddyfile.todo text eol=lf
+deploy/compose.prod.yaml text eol=lf

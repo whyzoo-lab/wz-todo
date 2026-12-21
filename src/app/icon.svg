@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- (a) 둥근 사각 안 W 획: 마지막 V 가 체크 표시가 된다 -->
+  <rect class="tile" width="512" height="512" rx="112" fill="#100f0d"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="56">
+    <polyline points="104,182 168,338 236,218" stroke="#f1ede6"/>
+    <polyline points="236,218 300,338 410,158" stroke="#56d3a0"/>
+  </g>
+</svg>

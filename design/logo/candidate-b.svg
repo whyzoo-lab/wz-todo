@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- (b) WZ 모노그램: W 의 마지막 V 와 Z 의 사선이 한 획의 체크로 이어진다 -->
+  <rect class="tile" width="512" height="512" rx="112" fill="#100f0d"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="46">
+    <polyline points="96,158 148,354 198,248" stroke="#f1ede6"/>
+    <polyline points="306,158 414,158" stroke="#f1ede6"/>
+    <polyline points="258,354 414,354" stroke="#f1ede6"/>
+    <polyline points="198,248 248,354 414,158" stroke="#56d3a0"/>
+  </g>
+</svg>

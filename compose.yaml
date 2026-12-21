@@ -1,0 +1,57 @@
+# 로컬 개발·확인용: 앱 + PostgreSQL 18. 운영 배포 파일은 deploy/ 에 따로 있다(deploy/README.md).
+#   cp .env.example .env   # SESSION_SECRET·ADMIN_PASSWORD 만 채우면 된다(DB 주소는 아래에서 정한다)
+#   docker compose up -d --build   →   http://127.0.0.1:7410
+# 게시하는 포트는 모두 127.0.0.1 에만 묶는다(Docker 가 게시한 포트는 방화벽을 우회한다).
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOSTNAME: 0.0.0.0
+      # 비었으면 앱이 기동 때 멈춘다(runtime.ts). 여기서 막지 않는 것은 `npm run db`(DB 만 띄우기)가 .env 없이도 돌게 하려고다.
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      DATABASE_URL: postgres://wztodo:${DB_PASSWORD:-dev}@db:5432/wztodo?sslmode=disable
+      UPLOAD_DIR: /data/uploads
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+    ports:
+      - "127.0.0.1:${APP_PORT:-7410}:3000"
+    volumes:
+      - wztodo_data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: wztodo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-dev}
+      POSTGRES_DB: wztodo
+      TZ: Asia/Seoul
+    ports:
+      - "127.0.0.1:${DB_PORT:-55460}:5432"
+    # postgres:18 이미지는 데이터 폴더가 /var/lib/postgresql/18/docker 라서 한 단계 위를 붙인다.
+    volumes:
+      - wztodo_pg:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wztodo -d wztodo"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  wztodo_data:
+  wztodo_pg:

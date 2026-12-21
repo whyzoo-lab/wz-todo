@@ -1,0 +1,69 @@
+# 운영 예시: 앱 + PostgreSQL 18 을 한 서버에 띄우고, 앞에 리버스 프록시(예: Caddy, deploy/Caddyfile.example)를 둔다.
+#   cp .env.example .env.production   # 아래 "필수" 값을 채운다(chmod 600 권장)
+#   docker compose -f deploy/compose.prod.yaml --env-file .env.production up -d --build
+#
+# - 게시하는 포트는 127.0.0.1 에만 묶는다(Docker 가 게시한 포트는 방화벽을 우회한다). 바깥에서는 프록시로만 들어온다.
+# - 필수: SESSION_SECRET(32자 이상), DB_PASSWORD, APP_ORIGIN(예: https://todo.example.com — 초대 링크 주소),
+#   첫 관리자 ADMIN_EMAIL·ADMIN_PASSWORD. 메일(MAIL_FROM·SMTP_*)과 푸시(VAPID_*)는 비워 두면 그 기능만 꺼진다.
+# - 데이터: DB 는 wztodo_pg 볼륨, 첨부는 wztodo_data 볼륨. 둘 다 백업한다(아래 deploy/README.md).
+name: wz-todo
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: wz-todo:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: ${WZTODO_ENV_FILE:-../.env.production}
+    environment:
+      HOSTNAME: 0.0.0.0
+      DATABASE_URL: postgres://wztodo:${DB_PASSWORD:?DB_PASSWORD 가 필요합니다}@db:5432/wztodo?sslmode=disable
+      UPLOAD_DIR: /data/uploads
+      TZ: Asia/Seoul
+    ports:
+      - "127.0.0.1:${APP_PORT:-7410}:3000"
+    volumes:
+      - wztodo_data:/data
+    mem_limit: 1g
+    # 앱은 비루트(uid 1001)로 돌고 특권이 필요 없다.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: wztodo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD 가 필요합니다}
+      POSTGRES_DB: wztodo
+      TZ: Asia/Seoul
+    # 바깥에 열지 않는다(앱은 compose 네트워크로 db:5432 에 붙는다).
+    volumes:
+      - wztodo_pg:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wztodo -d wztodo"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  wztodo_data:
+  wztodo_pg:

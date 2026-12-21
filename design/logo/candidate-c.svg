@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- (c) 말풍선(알림) 안의 체크 -->
+  <rect class="tile" width="512" height="512" rx="112" fill="#100f0d"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M168 112 H344 A64 64 0 0 1 408 176 V268 A64 64 0 0 1 344 332 H236 L164 390 L176 332 H168 A64 64 0 0 1 104 268 V176 A64 64 0 0 1 168 112 Z" stroke="#f1ede6" stroke-width="44"/>
+    <polyline points="182,222 236,274 332,176" stroke="#56d3a0" stroke-width="50"/>
+  </g>
+</svg>

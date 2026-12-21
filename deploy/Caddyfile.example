@@ -1,0 +1,40 @@
+# WZ todo 앞에 두는 Caddy 예시. todo.example.com 을 실제 도메인으로 바꾼다(Let's Encrypt 인증서는 Caddy 가 자동으로 받는다).
+todo.example.com {
+	# 요청 본문 한도: 첨부를 받는 두 경로(할 일 만들기, 첨부 바꾸기)만 60MB(앱 한도 50MB + multipart 여유), 나머지는 2MB.
+	# JSON 라우트는 본문을 통째로 메모리에 올려 파싱하므로, 공개 경로(로그인·가입)에 큰 본문을 열어 두지 않는다.
+	# 세 matcher 는 서로 겹치지 않아야 한다.
+	@upload_task {
+		method POST
+		path_regexp ^/api/projects/[^/]+/tasks$
+	}
+	@upload_file {
+		method PUT
+		path_regexp ^/api/tasks/[^/]+/file$
+	}
+	@not_upload {
+		not {
+			method POST
+			path_regexp ^/api/projects/[^/]+/tasks$
+		}
+		not {
+			method PUT
+			path_regexp ^/api/tasks/[^/]+/file$
+		}
+	}
+	request_body @upload_task {
+		max_size 60MB
+	}
+	request_body @upload_file {
+		max_size 60MB
+	}
+	request_body @not_upload {
+		max_size 2MB
+	}
+	encode gzip
+	# HSTS 는 TLS 를 끝내는 프록시가 건다(앱은 보내지 않는다).
+	header Strict-Transport-Security "max-age=31536000"
+	@sw path /sw.js
+	header @sw Cache-Control "no-cache"
+	# 실시간 갱신(SSE)은 reverse_proxy 로 그대로 지나간다.
+	reverse_proxy 127.0.0.1:7410
+}

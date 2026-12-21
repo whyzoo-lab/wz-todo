@@ -1,0 +1,18 @@
+.git
+.next
+.next-stale-*
+node_modules
+npm-debug.log
+.env
+.env.*
+!.env.example
+data
+README.md
+
+# 이미지에 필요 없는 것(빌드 컨텍스트를 줄인다)
+docs
+design
+deploy
+.superpowers
+.claude
+.deploy-tmp
