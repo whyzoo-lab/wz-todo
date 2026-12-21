@@ -5,6 +5,25 @@
 
 와이주(Whyzoo) 팀이 실제로 쓰려고 만들었고, 강의용 Trello형 보드 [openPad](https://github.com/whyzoo-lab/openPad)에서 출발했습니다.
 
+![데스크톱 보드: 할 일 · 진행 중 · 검토 · 완료 카드와 라벨·마감·담당자, 위에 지금 함께 보는 사람](docs/screenshots/board-desktop.png)
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/board-mobile.png" width="260" alt="폰 보드: 카드 하나가 한 화면, 위쪽 탭으로 이동"><br>폰 보드</td>
+    <td align="center"><img src="docs/screenshots/my-tasks-mobile.png" width="260" alt="내 할 일: 오늘 · 이번 주 · 나중 묶음"><br>내 할 일과 오늘</td>
+    <td align="center"><img src="docs/screenshots/projects-mobile.png" width="260" alt="프로젝트 목록: 즐겨찾기 묶음"><br>프로젝트 목록</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/task-sheet-desktop.png" alt="할 일 상세: 담당·마감·라벨·마크다운 본문·체크리스트·댓글"><br>할 일 상세</td>
+    <td align="center"><img src="docs/screenshots/board-dark.png" alt="다크 모드 보드"><br>다크 모드</td>
+  </tr>
+</table>
+
+<sub>화면의 팀·프로젝트·할 일은 모두 예시 데이터입니다.</sub>
+
 ## 이런 점이 다릅니다
 
 - **직접 설치**: 데이터가 우리 서버 밖으로 나가지 않습니다. Node.js 앱 하나 + PostgreSQL 이면 됩니다.
