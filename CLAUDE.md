@@ -41,6 +41,7 @@ npm run db:test  # 테스트용 PostgreSQL(docker wztodo-pg, 127.0.0.1:55450) �
 npm test         # vitest run — 테스트용 PostgreSQL 로 돈다(꺼져 있으면 tests/global-setup.ts 가 한 줄로 알리고 멈춘다)
 npm run icons    # 고른 로고(scripts/logo-lib.mjs 의 CHOSEN)로 앱 아이콘 다시 만들기
 npm run logo-sheet   # 로고 후보 점검 시트(design/logo/check-sheet.png)
+npm run screenshots  # README 스크린샷 6장 다시 찍기(먼저 npm run build. 임시 DB 컨테이너 + 가상 팀 데이터, docs/screenshots/)
 docker compose up -d --build   # 로컬: 앱(127.0.0.1:7410) + postgres:18(127.0.0.1:55460)
 ```
 

@@ -84,6 +84,13 @@ npm run build
 
 테스트는 모든 행을 지우므로 `127.0.0.1:55450` 이 아닌 DB 는 거부합니다(다른 DB 를 지우지 않게 한 안전장치).
 
+위 스크린샷은 예시 데이터로 다시 찍을 수 있습니다(Docker 와 Chrome 또는 Edge 필요, 임시 DB 컨테이너는 끝나면 지웁니다).
+
+```bash
+npm run build
+npm run screenshots   # docs/screenshots/ 6장. 포트가 막히면 SHOTS_PORT·SHOTS_DB_PORT, 브라우저를 못 찾으면 CHROME_PATH
+```
+
 ## 기술 스택과 구조
 
 Next.js 16(App Router) · React 19 · PostgreSQL 18(`pg`) · Tiptap · @dnd-kit · Tailwind v4 + 손으로 쓴 CSS · Vitest.
